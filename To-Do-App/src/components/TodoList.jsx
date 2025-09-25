@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react";
 
 const TodoList = () => {
-  
-
-
   const [todos, setTodos] = useState(() => {
     try {
       if (typeof window === "undefined") return [];
@@ -34,8 +31,6 @@ const TodoList = () => {
 
   const handleDeleteClick = (id) => {
     setTodos((prev) => prev.filter((t) => t.id !== id));
-   
-
 
     if (editId === id) {
       setEditId(null);
@@ -51,7 +46,6 @@ const TodoList = () => {
   };
 
   const handleSaveClick = () => {
-    if (text === "") return;
     setTodos((prev) =>
       prev.map((t) => (t.id === editId ? { ...t, text: editValue } : t))
     );
@@ -64,7 +58,6 @@ const TodoList = () => {
     setEditValue("");
   };
 
-
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center py-10">
       <h1 className="text-3xl  mb-6">My To-Do List</h1>
@@ -75,13 +68,9 @@ const TodoList = () => {
           placeholder="Enter new task..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-         
           className="flex-1 px-4 py-2 bg-gray-800 text-white border"
         />
-        <button
-          onClick={handleAddClick}
-          className="px-4 py-2  bg-yellow-800"
-        >
+        <button onClick={handleAddClick} className="px-4 py-2  bg-yellow-800">
           Add
         </button>
       </div>
