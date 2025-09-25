@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 const TodoList = () => {
   
 
-    
+
   const [todos, setTodos] = useState(() => {
     try {
       if (typeof window === "undefined") return [];
@@ -51,6 +51,7 @@ const TodoList = () => {
   };
 
   const handleSaveClick = () => {
+    if (text === "") return;
     setTodos((prev) =>
       prev.map((t) => (t.id === editId ? { ...t, text: editValue } : t))
     );
@@ -63,9 +64,6 @@ const TodoList = () => {
     setEditValue("");
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") handleAddClick();
-  };
 
   return (
     <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center py-10">
@@ -77,12 +75,12 @@ const TodoList = () => {
           placeholder="Enter new task..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="flex-1 px-4 py-2 rounded-l-lg bg-gray-800 text-white border border-gray-700"
+         
+          className="flex-1 px-4 py-2 bg-gray-800 text-white border"
         />
         <button
           onClick={handleAddClick}
-          className="px-4 py-2 rounded-r-lg bg-teal-600"
+          className="px-4 py-2  bg-yellow-800"
         >
           Add
         </button>
@@ -92,7 +90,7 @@ const TodoList = () => {
         {todos.map((todo) => (
           <li
             key={todo.id}
-            className="flex items-center justify-between bg-gray-800 p-3 rounded-lg"
+            className="flex items-center justify-between bg-gray-700 p-3"
           >
             {editId === todo.id ? (
               <>
@@ -100,12 +98,12 @@ const TodoList = () => {
                   type="text"
                   value={editValue}
                   onChange={(e) => setEditValue(e.target.value)}
-                  className="flex-1 px-2 py-1 bg-gray-700 rounded text-white"
+                  className="flex-1 px-2 py-1 bg-gray-700 text-white"
                 />
                 <div className="space-x-2 ml-3 flex-shrink-0">
                   <button
                     onClick={handleSaveClick}
-                    className="px-3 py-1 bg-yellow-800 rounded text-sm"
+                    className="px-3 py-1 bg-yellow-800 text-sm"
                   >
                     Save
                   </button>
@@ -123,13 +121,13 @@ const TodoList = () => {
                 <div className="space-x-2 ml-3 flex-shrink-0">
                   <button
                     onClick={() => handleEditClick(todo.id)}
-                    className="px-3 py-1 bg-yellow-800 rounded text-sm"
+                    className="px-3 py-1 bg-yellow-800  text-sm"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => handleDeleteClick(todo.id)}
-                    className="px-3 py-1 bg-yellow-800 rounded text-sm"
+                    className="px-3 py-1 bg-yellow-800  text-sm"
                   >
                     Delete
                   </button>
